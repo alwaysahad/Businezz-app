@@ -203,6 +203,7 @@ export default function InvoicePreviewScreen() {
         style={styles.scrollView}
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
+        keyboardDismissMode="on-drag"
       >
         {/* Status Badge */}
         <View style={styles.statusRow}>

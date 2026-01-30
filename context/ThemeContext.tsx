@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { useColorScheme } from 'react-native';
-import { getAppSettings, saveAppSettings, AppSettings } from '../services/storageService';
+import { useColorScheme, View, ActivityIndicator, StyleSheet } from 'react-native';
+import { getAppSettings, saveAppSettings } from '../services/storageService';
 
 type ThemeMode = 'system' | 'light' | 'dark';
 
@@ -53,7 +53,9 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
   const loadSettings = async () => {
     try {
       const settings = await getAppSettings();
-      setThemeModeState(settings.darkMode);
+      if (settings?.darkMode) {
+        setThemeModeState(settings.darkMode);
+      }
     } catch (e) {
       console.error('Failed to load theme settings:', e);
     } finally {
@@ -77,8 +79,13 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
 
   const colors = isDark ? darkColors : lightColors;
 
+  // Show loading screen instead of null
   if (!loaded) {
-    return null;
+    return (
+      <View style={styles.loadingContainer}>
+        <ActivityIndicator size="large" color="#0984e3" />
+      </View>
+    );
   }
 
   return (
@@ -91,7 +98,22 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
 export const useTheme = (): ThemeContextValue => {
   const context = useContext(ThemeContext);
   if (!context) {
-    throw new Error('useTheme must be used within a ThemeProvider');
+    // Return default values instead of throwing error during initial render
+    return {
+      isDark: false,
+      themeMode: 'system',
+      setThemeMode: () => {},
+      colors: lightColors,
+    };
   }
   return context;
 };
+
+const styles = StyleSheet.create({
+  loadingContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#1a1a2e',
+  },
+});

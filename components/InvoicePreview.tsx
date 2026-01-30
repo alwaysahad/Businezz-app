@@ -45,7 +45,7 @@ export const InvoicePreview: React.FC<InvoicePreviewProps> = ({
           <View style={styles.headerRight} />
         </View>
 
-        <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
+        <ScrollView style={styles.content} showsVerticalScrollIndicator={false} keyboardDismissMode="on-drag">
           {/* Status Badge */}
           <View style={styles.statusRow}>
             <View style={[

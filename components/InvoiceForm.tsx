@@ -48,7 +48,7 @@ export const InvoiceForm: React.FC<InvoiceFormProps> = ({
 
   // Items
   const [items, setItems] = useState<InvoiceItem[]>(
-    initialInvoice?.items || [{ id: generateId(), name: '', description: '', quantity: 1, price: 0, total: 0 }]
+    initialInvoice?.items || [{ id: generateId(), name: '', description: '', quantity: 0, price: 0, total: 0 }]
   );
 
   // Tax
@@ -104,7 +104,7 @@ export const InvoiceForm: React.FC<InvoiceFormProps> = ({
   const addItem = () => {
     setItems((prev) => [
       ...prev,
-      { id: generateId(), name: '', description: '', quantity: 1, price: 0, total: 0 },
+      { id: generateId(), name: '', description: '', quantity: 0, price: 0, total: 0 },
     ]);
   };
 
@@ -214,6 +214,7 @@ export const InvoiceForm: React.FC<InvoiceFormProps> = ({
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
       >
         {/* Invoice Number */}
         <View style={styles.invoiceNumberCard}>
@@ -292,9 +293,9 @@ export const InvoiceForm: React.FC<InvoiceFormProps> = ({
                   <Text style={styles.inputLabel}>Qty</Text>
                   <TextInput
                     style={styles.input}
-                    placeholder="1"
+                    placeholder="Qty"
                     placeholderTextColor={isDark ? '#666' : '#a0a0a0'}
-                    value={String(item.quantity)}
+                    value={item.quantity ? String(item.quantity) : ''}
                     onChangeText={(v) => updateItem(item.id, 'quantity', parseFloat(v) || 0)}
                     keyboardType="numeric"
                   />
@@ -303,9 +304,9 @@ export const InvoiceForm: React.FC<InvoiceFormProps> = ({
                   <Text style={styles.inputLabel}>Price</Text>
                   <TextInput
                     style={styles.input}
-                    placeholder="0.00"
+                    placeholder="Price"
                     placeholderTextColor={isDark ? '#666' : '#a0a0a0'}
-                    value={String(item.price)}
+                    value={item.price ? String(item.price) : ''}
                     onChangeText={(v) => updateItem(item.id, 'price', parseFloat(v) || 0)}
                     keyboardType="decimal-pad"
                   />
